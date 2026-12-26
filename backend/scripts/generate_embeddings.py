@@ -12,7 +12,10 @@ from google_embeddings_service import get_embeddings_batch, prepare_text_for_emb
 # Load environment variables
 load_dotenv(os.path.join(os.path.dirname(__file__), '..', '..', '.env'))
 
-DATABASE_URL = os.getenv('DATABASE_URL', 'postgresql://neondb_owner:npg_YmL7qC0SevRu@ep-weathered-lake-agw2smd6-pooler.c-2.eu-central-1.aws.neon.tech/neondb?sslmode=require')
+DATABASE_URL = os.getenv('DATABASE_URL')
+
+if not DATABASE_URL:
+    raise ValueError("DATABASE_URL environment variable not set")
 
 def generate_and_store_embeddings():
     """Generate embeddings for all anime and store in PostgreSQL"""

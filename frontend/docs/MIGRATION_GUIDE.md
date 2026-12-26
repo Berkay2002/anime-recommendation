@@ -141,12 +141,9 @@ npm run dev
 
 ## 🧹 Cleanup Old Code
 
-You can safely remove these MongoDB-related files:
-- `backend/scripts/populate_database.py`
-- `backend/scripts/compute_similarities.py`
+The MongoDB scripts and `frontend/lib/mongodb.js` are gone. You can also remove these files:
 - `backend/scripts/bert_service.py`
 - `backend/scripts/generate_multifield_embeddings.py`
-- `frontend/lib/mongodb.js`
 
 ## 🔍 Testing Checklist
 

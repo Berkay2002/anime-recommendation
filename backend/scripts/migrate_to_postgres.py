@@ -14,7 +14,10 @@ from dotenv import load_dotenv
 load_dotenv(os.path.join(os.path.dirname(__file__), '..', '..', '.env'))
 
 # PostgreSQL connection string from .env
-DATABASE_URL = os.getenv('DATABASE_URL', 'postgresql://neondb_owner:npg_YmL7qC0SevRu@ep-weathered-lake-agw2smd6-pooler.c-2.eu-central-1.aws.neon.tech/neondb?sslmode=require')
+DATABASE_URL = os.getenv('DATABASE_URL')
+
+if not DATABASE_URL:
+    raise ValueError("DATABASE_URL environment variable not set")
 
 # Parse genres/studios from string format
 def parse_comma_separated(value):
